@@ -116,8 +116,6 @@ metrics.TP = 0;
 metrics.FP = 0;
 metrics.FN = 0;
 metrics.TN = 0;
-metrics.precisionSCE = 0;
-metrics.recallSCE = 0;
 
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 
@@ -347,12 +345,7 @@ for i = 1:metrics.packets
     metrics.FP = metrics.FP + reportDiagnosticDDSCE.FP;
     metrics.FN = metrics.FN + reportDiagnosticDDSCE.FN;
     metrics.TN = metrics.TN + reportDiagnosticDDSCE.TN;
-    % the following last two metrics will be divided by #metrics.packets in 
-    % order to average them
-    metrics.precisionSCE = metrics.precisionSCE + ...
-        reportDiagnosticDDSCE.precisionSCE;
-    metrics.recallSCE = metrics.recallSCE + ...
-        reportDiagnosticDDSCE.recallSCE;
+    
     % Metric Plots outputted only for the first iteration over the first
     % packet
     if show_metrics_plots == true && i == 1
@@ -474,9 +467,9 @@ fprintf('False Negative windows (degraded but retained) = %d\n', ...
 fprintf('True Negative windows (reliable and retained)  = %d\n', ...
     metrics.TN);
 fprintf('Precision (TP/(TP+FP))                         = %.2f %%\n', ...
-    metrics.precisionSCE/metrics.packets);
+    (metrics.TP/(metrics.TP + metrics.FP))*100);
 fprintf('Recall (TP/(TP+FN))                            = %.2f %%\n', ...
-    metrics.recallSCE/metrics.packets);
+    (metrics.TP/(metrics.TP + metrics.FN))*100);
 % report end
 fprintf(['============================================================' ...
     '=======\n']);

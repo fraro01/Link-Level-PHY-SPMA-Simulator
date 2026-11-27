@@ -121,7 +121,7 @@ function [errMax, ...
 
     % Minimum usable fraction of synchronization symbols after blanking.
     % Blanking Compensation variable threshold
-    minUsableSyncFraction = 0.4;
+    minUsableSyncFraction = 0.3;
     % this parameter sets the minimum fraction of sync symbols not-blanked by  
     % which we can still try to recover the burst
     % (usable_sync_symbols/total_sync_symbols).
@@ -843,8 +843,8 @@ function [errMax, ...
     % The two hyperparameters/thresholds below are validated through Monte 
     % Carlo campaigns, find the results and the method used in the Excel 
     % file: 'Montecarlo campaigns for thresholds validation'
-    localWindowSymbols = 14; % validated with Monte Carlo
-    gammaErasure = 75;   % validated with Monte Carlo
+    localWindowSymbols = 12; % validated with Monte Carlo
+    gammaErasure = 70;   % validated with Monte Carlo
     HeaderLength = length(syncReference) + ...
                           length(phaseReference) + ...
                           numProtectedIndexBits;   
@@ -946,12 +946,14 @@ function [errMax, ...
             lastLLR_toErase  = lastLLR_window;            
             isErased = false; % for diagnostic
             %{
+            % previous implementation of DD-SCE
             if reliabilityRatio > gammaErasure && firstLLR_toErase <= lastLLR_toErase            
                 burstLLR(firstLLR_toErase:lastLLR_toErase) = 0;
                 isErased = true; % for diagnostic
             end   
             %}
             %{%}
+            % upgraded DD-SCE implementation
             idx = firstLLR_toErase:lastLLR_toErase;
             if ~isempty(idx)
                 if reliabilityRatio > gammaErasure
@@ -961,6 +963,7 @@ function [errMax, ...
                     burstLLR(idx) = burstLLR(idx) / reliabilityRatio; % noisier window: lower confidence
                 end
             end
+
 
             % for diagnostic
             sigmaDD_windows(windowIdx) = sigmaDD_m;
@@ -1263,8 +1266,41 @@ function [errMax, ...
     %remove headers
     rxBurstsPayloadLLR = rxFramedBurstsLLR(headerLength+1:end,:);
     % stack into column
-    % rxEncodedPacketPaddedLLR = reshape(rxBurstsPayloadLLR,[],1); 
-    rxEncodedPacketPaddedLLR = reshape(rxBurstsPayloadLLR.', [], 1);    % de-interleaving
+    % without inter-burst interleaving:
+    % rxEncodedPacketPaddedLLR = reshape(rxBurstsPayloadLLR,[],1);
+    
+    % NOTE! ROUND ROBIN INTER-BURST INTERLEAVING
+    rxEncodedPacketPaddedLLR = reshape(rxBurstsPayloadLLR.', [], 1); % inter-burst de-interleaving
+    % NOTE! PSEUDORANDOM INTER-BURST INTERLEAVING
+    % The interleaver is a fixed pseudo-random permutation that must be IDENTICAL
+    % at the TX and at the RX, without exchanging any variable between them.
+    % This is achieved by generating it from a hard-coded seed:
+    %   1. rng(7,'twister') sets the Mersenne Twister generator to seed 7 and
+    %      returns in 'prevState' the state the generator had before the call,
+    %      i.e. the exact point reached by the simulation stream (seeded in
+    %      main.m). It acts as a bookmark.
+    %   2. randperm(N) is then deterministic: every call made right after
+    %      rng(7,'twister') returns the very same permutation of 1:N, so TX and
+    %      RX obtain the same indices.
+    %   3. rng(prevState) restores the simulation stream, so that the rest of the
+    %      simulation (new packet bits, burst timings, channel, noise,
+    %      interferers) proceeds exactly as if these lines had never been
+    %      executed. Without this step the random stream would stay stuck on
+    %      seed 7 and every packet would see the same "random" values.
+    % NOTE! The seed (7), the generator type ('twister') and N must be the same
+    % at TX and RX, otherwise the de-interleaving returns scrambled LLRs.
+    %{
+    % inter-burst de-interleaving (same seed as the TX)
+    prevState = rng(7, 'twister');
+    interburstIdx = randperm(numBursts*bitsPerBurst);
+    rng(prevState);
+    llrInt = rxBurstsPayloadLLR(:); % bursts stacked column after column, in a single columvector
+    rxEncodedPacketPaddedLLR = zeros(numBursts*bitsPerBurst, 1); % single column vector for storing the final version of the coded packet in the proper order
+    rxEncodedPacketPaddedLLR(interburstIdx) = llrInt;
+    %}
+   
+    
+    
     % leave padding
     rxEncodedPacketLLR = rxEncodedPacketPaddedLLR(1:numEncodedBits); 
                
