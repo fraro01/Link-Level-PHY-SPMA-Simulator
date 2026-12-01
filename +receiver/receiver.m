@@ -835,7 +835,7 @@ function [errMax, ...
     % Carlo campaigns, find the results and the method used in the Excel 
     % file: 'Montecarlo campaigns for thresholds validation'
     localWindowSymbols = 12; % validated with Monte Carlo
-    gammaErasure = 70; % validated with Monte Carlo
+    gammaErasure = inf; % validated with Monte Carlo
     HeaderLength = length(syncReference) + ...
                           length(phaseReference) + ...
                           numProtectedIndexBits;
@@ -936,7 +936,7 @@ function [errMax, ...
             firstLLR_toErase = max(firstLLR_window, firstPayloadLLR);
             lastLLR_toErase  = lastLLR_window;            
             isErased = false; % for diagnostic
-            %{ 
+            %{
             % previous implementation of DD-SCE
             if reliabilityRatio > gammaErasure && firstLLR_toErase <= lastLLR_toErase            
                 burstLLR(firstLLR_toErase:lastLLR_toErase) = 0;

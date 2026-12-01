@@ -2,11 +2,13 @@
 
 **User and Maintenance Manual**
 
-MATLAB waveform-level simulator for a burst-based Statistical Priority-based Multiple Access (SPMA) physical layer, including interference, avionic propagation, blanking and practical receiver processing. Performance is evaluated through Monte Carlo packet simulations. It does not implement a complete network-level SPMA MAC.
+MATLAB link-level simulator for a burst-based Statistical Priority-based Multiple Access (SPMA) physical layer, including: interferences, avionic channel propagation, blanking and practical receiver processing. Performance is evaluated through Monte Carlo packet simulations.\
+It does not implement a complete network-level SPMA MAC.
 
 ## Quick start
 
-**Requirements:** MATLAB, Communications Toolbox and Signal Processing Toolbox. Python 3 with `openpyxl` is required only for optional Excel export.
+**Requirements:** MATLAB, Communications Toolbox and Signal Processing Toolbox.\
+ Python 3 with `openpyxl` is required only for optional Excel export.
 
 1. Clone the repository:
    ```bash
@@ -32,7 +34,8 @@ dutyCycle = 1.0;          % Transmitter duty cycle (0 < value <= 1)
 blankingPercentage = 0;   % Receiver blanking fraction (0 to 1)
 ```
 
-For example, `blankingPercentage = 0.25` represents 25% blanking. For a quick smoke test, use one packet, no interferers, full duty cycle and no blanking. Set `show_metrics_plots = false` for large campaigns.
+For example, `blankingPercentage = 0.25` represents 25% blanking.\
+For a quick smoke test, use one packet, no interferers, full duty cycle and no blanking. Set `show_metrics_plots = false` for large campaigns.
 
 ### Receiver calibration — `+receiver/receiver.m`
 
@@ -42,7 +45,9 @@ For example, `blankingPercentage = 0.25` represents 25% blanking. For a quick sm
 minUsableSyncFraction = 0.3;
 ```
 
-Adjust the minimum usable fraction of synchronization symbols. To disable blanking compensation according to the maintainer's configuration, set `minUsableSyncFraction = 0`. Keep `blankingPercentage` unchanged when comparing receiver algorithms. Setting the latter to zero removes the impairment itself. Verify the zero-setting behavior if a complete mask-processing ablation is required.
+Adjust the minimum usable fraction of synchronization symbols.\
+To disable blanking compensation according to the maintainer's configuration, set `minUsableSyncFraction = 0`.\
+Keep `blankingPercentage` unchanged when comparing algorithms. Setting the latter to zero removes the impairment itself.
 
 #### CA-CFAR burst detection
 
@@ -52,7 +57,9 @@ guardLength = numSyncSymbols * (32 / 100);
 thresholdK = 14;
 ```
 
-Adjust the background window, guard region and detection threshold multiplier. To replace CA-CFAR with fixed-threshold detection, run the simulator version in `Fixed Detection Threshold`. This alternative folder is not present in the inspected main revision; obtain it separately if needed.
+Adjust the background window, guard region and detection threshold multiplier.\
+To replace CA-CFAR with fixed-threshold detection, use the simulator version available in the dedicated **GitHub Branch:** `Fixed-Detection-Threshold`.\
+This alternative implementation is not available in the main branch. Switch to the dedicated branch using the GitHub branch selector or check it out locally.
 
 #### DD-SCE
 
@@ -61,7 +68,9 @@ localWindowSymbols = 12;
 gammaErasure = 70;
 ```
 
-Adjust the local reliability window and erasure threshold. To disable DD-SCE, set `gammaErasure = inf`. The separate `thresholdDDSCEBER = 0.174` is a ground-truth diagnostic setting, not the operational erasure threshold.
+Adjust the local reliability window and erasure threshold.\ 
+To disable DD-SCE, set `gammaErasure = inf`.\
+The separate `thresholdDDSCEBER = 0.174` is a ground-truth diagnostic setting based on the Shannon capacity limit of a Binary Symmetric Channel, not the operational erasure threshold.
 
 ### Other main parameters
 
@@ -81,7 +90,7 @@ Adjust the local reliability window and erasure threshold. To disable DD-SCE, se
 | `blankingPercentage` | 0.0 | Fraction of observation affected by local TX blanking |
 | `channelEstMargin` | 2 | Additional channel-estimation taps/margin |
 | `metrics.packets` | 100 | Number of packet trials |
-| `show_metrics_plots` | true | Enable first-packet diagnostic plots |
+| `show_metrics_plots` | true | Enable first-burst diagnostic plots |
 | `rng(123)` | 123 | Reproducible initial random seed |
 
 ## Repository structure
@@ -111,7 +120,7 @@ Adjust the local reliability window and erasure threshold. To disable DD-SCE, se
     ├── generateBurstIndexCodebook.m
     ├── generateOptimizedPreamble.m
     ├── optimized preamble report data.txt
-    ├── spectal_precharacterization.m
+    ├── spectral_precharacterization.m
     ├── baseline validation/
     │   ├── Optimized symbol mapping for bit-interleaved coded modulation with iterative decoding.pdf
     │   ├── baseline_A_validate_8PSK_AWGN.m
@@ -153,7 +162,7 @@ Adjust the local reliability window and erasure threshold. To disable DD-SCE, se
 | `generateOptimizedPreamble.m` | Searches for an optimized preamble. |
 | `generateBurstIndexCodebook.m` | Designs the index codebook using Hamming distance. |
 | `optimized preamble report data.txt` | Stored preamble design report. |
-| `spectal_precharacterization.m` | Waveform spectrum, occupied bandwidth, PAPR and nominal throughput analysis. |
+| `spectral_precharacterization.m` | Waveform spectrum, occupied bandwidth, PAPR and nominal throughput analysis. |
 | `baseline validation/baseline_A_validate_8PSK_AWGN.m` | Uncoded 8-PSK AWGN validation against theoretical BER. |
 | `baseline validation/baseline_A_validation_8PSK_AWGN_results.csv` | Baseline A numerical results. |
 | `baseline validation/baseline_A_validation_8PSK_AWGN.png` | Baseline A plot. |
@@ -197,7 +206,7 @@ Each iteration generates and transmits a new packet, applies channel impairments
 | DD-SCE TP, FP, FN, TN | Erasure decision confusion matrix. |
 | Precision / recall | DD-SCE decision performance. |
 
-Enable `show_metrics_plots` to inspect first-packet diagnostics. Interpret EVM alongside BLR and PER because missing bursts may not be represented in EVM.
+Enable `show_metrics_plots` to inspect first-burst diagnostics. Interpret EVM alongside BLR and PER because missing bursts may not be represented in EVM.
 
 ### Export to Excel
 
@@ -242,5 +251,3 @@ The design driver can perform 100 million preamble trials. Do not rerun it for o
 | Excel export failure | Check all 25 report labels and `openpyxl`. |
 
 For reproducible campaigns, record the Git revision, MATLAB/toolbox versions, RNG seed and scenario settings. Change one factor at a time, run a smoke test after code changes, and increase the packet count for final comparisons. Archive the raw reports before overwriting them.
-
-**Documentation scope:** based on static source inspection; MATLAB execution and full binary artifact validation were not performed. The minimum supported MATLAB release has not been established.
