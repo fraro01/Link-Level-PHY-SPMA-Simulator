@@ -945,22 +945,25 @@ function [errMax, ...
             firstLLR_toErase = max(firstLLR_window, firstPayloadLLR);
             lastLLR_toErase  = lastLLR_window;            
             isErased = false; % for diagnostic
-            %{
-            % previous implementation of DD-SCE
-            if reliabilityRatio > gammaErasure && firstLLR_toErase <= lastLLR_toErase            
-                burstLLR(firstLLR_toErase:lastLLR_toErase) = 0;
-                isErased = true; % for diagnostic
-            end   
-            %}
-            %{%}
-            % upgraded DD-SCE implementation
-            idx = firstLLR_toErase:lastLLR_toErase;
-            if ~isempty(idx)
-                if reliabilityRatio > gammaErasure
-                    burstLLR(idx) = 0; % hopeless window: erase
-                    isErased = true;
-                elseif reliabilityRatio > 1
-                    burstLLR(idx) = burstLLR(idx) / reliabilityRatio; % noisier window: lower confidence
+
+            if gammaErasure == inf % NO DD-SCE
+                %{%}
+                % previous implementation of DD-SCE
+                if reliabilityRatio > gammaErasure && firstLLR_toErase <= lastLLR_toErase            
+                    burstLLR(firstLLR_toErase:lastLLR_toErase) = 0;
+                    isErased = true; % for diagnostic
+                end   
+            else % YES DD-SCE
+                %{%}
+                % upgraded DD-SCE implementation
+                idx = firstLLR_toErase:lastLLR_toErase;
+                if ~isempty(idx)
+                    if reliabilityRatio > gammaErasure
+                        burstLLR(idx) = 0; % hopeless window: erase
+                        isErased = true;
+                    elseif reliabilityRatio > 1
+                        burstLLR(idx) = burstLLR(idx) / reliabilityRatio; % noisier window: lower confidence
+                    end
                 end
             end
 
