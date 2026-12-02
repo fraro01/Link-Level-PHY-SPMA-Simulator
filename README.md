@@ -2,8 +2,8 @@
 
 **User and Maintenance Manual**
 
-MATLAB link-level simulator for a burst-based Statistical Priority-based Multiple Access (SPMA) physical layer, including: interferences, avionic channel propagation, blanking and practical receiver processing. Performance is evaluated through Monte Carlo packet simulations.\
-It does not implement a complete network-level SPMA MAC.
+MATLAB Link-Level simulator for a burst-based Statistical Priority-based Multiple Access (SPMA) PHY layer, including: interferences, avionic channel propagation, blanking and practical receiver processing. Performance is evaluated through Monte Carlo packet simulations.\
+It does not implement a complete Network-Level SPMA MAC.
 
 ## Quick start
 
@@ -35,7 +35,7 @@ blankingPercentage = 0;   % Receiver blanking fraction (0 to 1)
 ```
 
 For example, `blankingPercentage = 0.25` represents 25% blanking.\
-For a quick smoke test, use one packet, no interferers, full duty cycle and no blanking. Set `show_metrics_plots = false` for large campaigns.
+For a quick smoke test, use one packet, no interferers, full duty cycle and no blanking.
 
 ### Receiver calibration — `+receiver/receiver.m`
 
@@ -68,7 +68,7 @@ localWindowSymbols = 12;
 gammaErasure = 70;
 ```
 
-Adjust the local reliability window and erasure threshold.\ 
+Adjust the local reliability window and erasure threshold.\
 To disable DD-SCE, set `gammaErasure = inf`.\
 The separate `thresholdDDSCEBER = 0.174` is a ground-truth diagnostic setting based on the Shannon capacity limit of a Binary Symmetric Channel, not the operational erasure threshold.
 
@@ -149,8 +149,8 @@ The separate `thresholdDDSCEBER = 0.174` is a ground-truth diagnostic setting ba
 | `auxiliary external functions/interferers.m` | Generates interfering friend waveforms, propagation and detection ground truth. |
 | `metrics/CalculateMetrics.m` | Computes and aggregates link and detection performance metrics. |
 | `metrics/MetricPlots.m` | Frame, channel taps, channel estimation, detection, CFO and constellation plots. |
-| `optimizedPreamble.mat` | Saved synchronization and phase references. |
-| `optimizedIndexing.mat` | Saved burst-index codebook and reserved friend codeword. |
+| `optimizedPreamble.mat` | Saved synchronization and phase references bits for the preamble. |
+| `optimizedIndexing.mat` | Saved burst-index codebook and reserved friend codeword for the preamble. |
 | `Monte Carlo Campaigns.xlsx` | Campaign records and results. |
 | `README.md` | This manual. |
 
