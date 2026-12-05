@@ -3,40 +3,40 @@
 ===================================================================
 -------------------------------------------------------------------
 Simulation run over a total of packets         = 100
-Number of interferers nodes                    = 0
+Number of interferers nodes                    = 7
 Amount of blanking in RX                       = 30 %
-Duty Cycle, TX/RX percentage for TX node       = 50 %
+Duty Cycle, TX/RX percentage for TX node       = 33 %
 -------------------------------------------------------------------
-Signal-to-Interference-plus-Noise Ratio        = 19.22 dB
-Error Vector Magnitude percentage              = 34.42 %
-Error Vector Magnitude decibels                = -9.26 dB
-E_b/N_0 linear                                 = 1422.88
-E_b/N_0 decibels                               = 31.53 dB
+Signal-to-Interference-plus-Noise Ratio        = 10.93 dB
+Error Vector Magnitude percentage              = 49.70 %
+Error Vector Magnitude decibels                = -6.07 dB
+E_b/N_0 linear                                 = 1414.98
+E_b/N_0 decibels                               = 31.51 dB
 -------------------------------------------------------------------
-Hard errors inferred from LLR sign             = 96826 out of 400500
-Total final errored bits from original packets = 186 out of 133100
-Bit Error Rate before decoding                 = 24.18 %
-Bit Error Rate after decoding                  = 0.14 %
+Hard errors inferred from LLR sign             = 103644 out of 400500
+Total final errored bits from original packets = 6359 out of 133100
+Bit Error Rate before decoding                 = 25.88 %
+Bit Error Rate after decoding                  = 4.78 %
 -------------------------------------------------------------------
-Total bursts erased                            = 1066 out of 2800
-Total packets completely reconstructed         = 97 out of 100
-Burst Loss Rate                                = 38.07 %
-Packet Error Rate                              = 3.00 %
+Total bursts erased                            = 1032 out of 2800
+Total packets completely reconstructed         = 76 out of 100
+Burst Loss Rate                                = 36.86 %
+Packet Error Rate                              = 24.00 %
 -------------------------------------------------------------------
-Total number of detections made by CA-CFAR     = 3054
-Total TRUE detections                          = 2068
-True Transmitter detections                    = 2068 out of 2800
-True Friends (Interferers) detections          = 0
-Total FALSE detections                         = 986
-False Detection Probability (FDP)              = 0.32
+Total number of detections made by CA-CFAR     = 10106
+Total TRUE detections                          = 10102
+True Transmitter detections                    = 1926 out of 2800
+True Friends (Interferers) detections          = 8176
+Total FALSE detections                         = 4
+False Detection Probability (FDP)              = 0.00
 -------------------------------------------------------------------
 Decision-Directed Selective Channel Erasure Diagnostic Report
 a window is intended degraded when its BER is greater than 17.40 %
-True Positive windows (degraded and erased)    = 495
-False Positive windows (reliable but erased)   = 13
-False Negative windows (degraded but retained) = 702
-True Negative windows (reliable and retained)  = 5726
-Precision (TP/(TP+FP))                         = 97.44 %
-Recall (TP/(TP+FN))                            = 41.35 %
+True Positive windows (degraded and erased)    = 425
+False Positive windows (reliable but erased)   = 12
+False Negative windows (degraded but retained) = 1281
+True Negative windows (reliable and retained)  = 5354
+Precision (TP/(TP+FP))                         = 97.25 %
+Recall (TP/(TP+FN))                            = 24.91 %
 ===================================================================
 >> 

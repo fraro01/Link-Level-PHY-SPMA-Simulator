@@ -46,7 +46,7 @@ minUsableSyncFraction = 0.3;
 ```
 
 Adjust the minimum usable fraction of synchronization symbols.\
-To disable blanking compensation according to the maintainer's configuration, set `minUsableSyncFraction = 0`.\
+To disable blanking compensation according to the maintainer's configuration, set `minUsableSyncFraction = 0` and `usableFraction = 1` right before the compensation row: `syncThresholdCandidate(candidateIdx) = backgroundThreshold * usableFraction;`.\
 Keep `blankingPercentage` unchanged when comparing algorithms. Setting the latter to zero removes the impairment itself.
 
 #### CA-CFAR burst detection

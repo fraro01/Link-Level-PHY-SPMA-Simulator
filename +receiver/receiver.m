@@ -358,6 +358,9 @@ function [errMax, ...
             % Blanking compensation.
             usableFraction = usableFractionCandidate(candidateIdx); 
             % Adaptive detection threshold blanknig compensated
+            % usableFraction = 1; % NOTE! uncomment this with:
+            % 'minUsableSyncFraction = 0;' in order to test the scenario 
+            % without blanking compensation
             syncThresholdCandidate(candidateIdx) = backgroundThreshold * usableFraction;     
         end
         
