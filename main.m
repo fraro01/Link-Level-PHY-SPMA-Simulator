@@ -52,7 +52,7 @@ indexingData = load('optimizedIndexing.mat', ...
                      'friendIndexCodeword');
 burstIndexCodebook = indexingData.burstIndexCodebook;
 friendIndexCodeword = indexingData.friendIndexCodeword;
-rng(123); % set 'shuffle' to keep it random at each iteration, otherwise  
+rng(42); % set 'shuffle' to keep it random at each iteration, otherwise  
 % e.g.: 4 allows to view some good MetricPlots
 % Frequencies & RRC Parameters
 fMin = 1435e6;
@@ -87,7 +87,7 @@ channelEstMargin = 2; % especially important for fractional delays, when
 
 %% SIMULATION PARAMETERS
 % amount of packet transmissions we want to simulate
-metrics.packets = 1; % simulation cycles
+metrics.packets = 100; % simulation cycles
 show_metrics_plots = true; % whether to show the metric plots or not
 
 % counters for storing values we use a MATLAB 'Structure'

@@ -622,7 +622,9 @@ function [errMax, ...
         % correct the burst symbols with the opposite (-1j) of the impairments 
         % that were introduced by the channel
         rxBurstSymbolsCarrierCorrected = ...
-                rxBurstSymbols .* exp(-1j*estimatedCarrierPhaseEvolution);
+                rxBurstSymbols .* exp(-1j*estimatedCarrierPhaseEvolution); 
+                % NOTE! try just: 'estimatedCarrierPhaseEvolution = 0', to 
+                % check the hypothesis of the Thesis Section 6.2.
     
         % finally at the very end now save the corrected received burst
         rxSCFDEBursts(:,k) = rxBurstSymbolsCarrierCorrected;
