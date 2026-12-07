@@ -56,7 +56,7 @@ function blankingMask = blanking_mask(rxSignal, ...
             blankingMask(startIndex:endIndex) = 0;    
         else
         %}
-            % Minimum blanking duration, 0.5 --> half of a burst
+            % Minimum blanking duration, 1.0 --> a burst
             minBlankingBlockSamples = round(1.0 * burstDurationSamples);            
             % Number of blocks
             numBlocks = floor(numBlankedSamples / minBlankingBlockSamples);
